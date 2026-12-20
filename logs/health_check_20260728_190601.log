@@ -1,0 +1,196 @@
+
+AUV + Mini ROV — SİSTEM SAĞLIK TESTİ
+  Zaman   : 2026-07-28T19:06:01
+  Makine  : Linux 5.15.185-tegra / Python 3.10.12
+  Depo    : /home/qayra/auv
+  Mod     : SALT-OKUNUR — motor/arm/MAVLink yazması YOK
+  Odak    : HABERLEŞME/TOPOLOJİ kritik · sensör modu: seçili [board_temp, depth, sonar, water_temp] (takılı kabul → veri yoksa FAIL)
+  Pencere : örnekleme 10 sn · ping timeout 2 sn
+
+── A) FİBER / ETHERNET TOPOLOJİSİ ────────────────────────────────
+  [ PASS ] 192.168.2.135   Jetson Orin NX (AUV) — enP8p1s0 statik       0.01s
+         yanıt var · rtt 0.1 ms
+         kaynak: config/netplan/01-auv-static.yaml:8
+  [ PASS ] 192.168.2.2     Mini ROV — RPi4 + Navigator (BlueOS)         0.01s
+         yanıt var · rtt 0.3 ms
+         kaynak: docs/ag-kurulumu.md:8
+  [ PASS ] 192.168.2.20    CUAV V6X FC — ethernet (MAVLink UDP 14550)   0.02s
+         yanıt var · rtt 0.2 ms
+         kaynak: config/mavlink-router/main-ethernet.conf
+  [ PASS ] 192.168.2.1     Kontrol PC (planlanan / mavlink-router hed   0.01s
+         yanıt var · rtt 0.4 ms
+         kaynak: config/mavlink-router/main.conf:19
+  [ WARN ] 192.168.2.196   Kontrol PC (sahada gözlenen adres)           2.01s
+         yanıt YOK (2.0s timeout) · 1 packets transmitted, 0 received, 100% packet loss, time 0ms · opsiyonel node
+         kaynak: docs/DURUM-DEVAM.md:10
+  [ WARN ] 192.168.2.4     Yedek laptop (opsiyonel)                     2.01s
+         yanıt YOK (2.0s timeout) · 1 packets transmitted, 0 received, 100% packet loss, time 0ms · opsiyonel node
+         kaynak: docs/ag-kurulumu.md:10
+  [ PASS ] 127.0.0.1       Loopback (yerel yığın)                       0.01s
+         yanıt var · rtt 0.0 ms
+         kaynak: config/mavlink-router/main.conf:23
+  [ PASS ] Arayüz enP8p1s0 link durumu                                  0.00s
+         carrier=1 operstate=up · 100 Mb/s
+         kaynak: config/netplan/01-auv-static.yaml:3
+  [ SKIP ] Fiber dönüştürücü A (AUV gövde switch'i ↔ omurga)            0.00s
+         L2-şeffaf cihaz, IP'si yok — link yukarıdaki carrier ile ölçülür
+         kaynak: docs/kablolama.md:12
+  [ SKIP ] Fiber dönüştürücü B (Mini ROV RPi4 ETH ↔ omurga)             0.00s
+         L2-şeffaf cihaz, IP'si yok — link yukarıdaki carrier ile ölçülür
+         kaynak: docs/kablolama.md:22
+  [ PASS ] CUAV V6X USB seri (yedek yol)                                0.00s
+         /dev/ttyACM0 → /dev/ttyACM0 (yedek yol takılı)
+         kaynak: config/mavlink-router/main.conf:13
+
+── B) SERVİS UÇLARI (HTTP/WS köprüleri) ──────────────────────────
+  [ PASS ] ros2_web_bridge /sensors (192.168.2.135:8000/sensors)        0.03s
+         HTTP 200 · 570 bayt · anahtar 10/10
+         kaynak: jetson/ros2_web_bridge.py:896
+  [ PASS ] auv_mission WebSocket (192.168.2.135:8765)                   0.02s
+         TCP açık
+         kaynak: ros2_ws/src/auv_mission/auv_mission/ws_server.py:15
+  [ PASS ] ui/ FastAPI paneli (192.168.2.135:8080)                      0.02s
+         TCP açık
+         kaynak: ui/run_ui.sh:6
+  [ PASS ] Mini ROV mavlink2rest (192.168.2.2:6040/mavlink)             0.02s
+         HTTP 200 · 25689 bayt
+         kaynak: jetson/ros2_web_bridge.py:761
+  [ PASS ] Mini ROV WebRTC (MCM) (192.168.2.2:6021)                     0.02s
+         TCP açık
+         kaynak: jetson/minirov.html:104
+  [ PASS ] BlueOS web arayüzü (192.168.2.2:80)                          0.01s
+         TCP açık
+         kaynak: docs/ardusub-kurulum.md:45
+  [ PASS ] Mini ROV MAVLink linki (/sensors.mrov_link)                  0.00s
+         mrov_link=True
+         kaynak: jetson/ros2_web_bridge.py (/sensors)
+
+── B) ROS 2 HABERLEŞMESİ ─────────────────────────────────────────
+  [ PASS ] FC MAVLink linki (/sensors.link_ok)                          0.00s
+         link_ok=True · köprü connected=True
+         kaynak: jetson/ros2_web_bridge.py (/sensors)
+  [ PASS ] ROS 2 ortamı                                                 0.00s
+         rclpy hazır · graftaki topic sayısı: 37 · düğüm: 10
+  [ PASS ] Düğüm 'mav_bridge'                                           0.00s
+         çalışıyor · auv_mav_bridge
+  [ PASS ] Düğüm 'mission'                                              0.00s
+         çalışıyor · auv_mission
+  [ PASS ] Düğüm 'ros2_web_bridge'                                      0.00s
+         çalışıyor · jetson/ros2_web_bridge.py
+  [ PASS ] Düğüm 'vertical_state'                                       0.00s
+         çalışıyor · auv_vertical_state
+  [ PASS ] Düğüm 'dead_reckoning'                                       0.00s
+         çalışıyor · auv_dead_reckoning
+  [ WARN ] Düğüm 'zed_node'                                             0.00s
+         graf'ta yok · zed_wrapper (Docker)
+  [ PASS ] /mav/link_ok — FC MAVLink bağlantısı                        10.00s
+         FC HEARTBEAT canlı — link UP
+  [ PASS ] /mav/armed — Arm durumu (salt-okunur)                       10.00s
+         10 mesaj · 1.0 Hz · min=0.000 ort=0.000 max=0.000
+  [ PASS ] /mav/mode — Uçuş modu                                       10.00s
+         10 mesaj · 1.0 Hz
+  [ PASS ] /mav/attitude — Attitude (roll/pitch/yaw, rad)              10.00s
+         101 mesaj · 10.0 Hz · min=0.904 ort=0.906 max=0.907
+  [ PASS ] /mav/heading_deg — Pusula başlığı (derece)                  10.00s
+         101 mesaj · 10.0 Hz · min=51.793 ort=51.888 max=51.968
+  [ WARN ] /mav/statustext — FC STATUSTEXT akışı                       10.00s
+         topic kayıtlı ama 10 sn'de veri gelmedi
+  [ PASS ] /mav/servo_out — SERVO_OUTPUT_RAW (salt-okunur telemetri)   10.00s
+         21 mesaj · 2.0 Hz
+  [ PASS ] /vertical_state — Füzyonlanmış dikey durum                  10.00s
+         101 mesaj · 10.0 Hz
+  [ PASS ] /dr/state — Dead reckoning konumu                           10.00s
+         101 mesaj · 10.1 Hz
+  [ PASS ] /mission/state — Görev durum makinesi                       10.00s
+         50 mesaj · 5.0 Hz
+  [ WARN ] /mavros/state (MAVROS uyumluluk)                             0.00s
+         yok — BEKLENEN: bu depo MAVROS kullanmaz, pymavlink köprüsü /mav/... yayınlar (ros2_ws/src/auv_mav_bridge/package.xml:6)
+  [ WARN ] /mavros/imu/data (MAVROS uyumluluk)                          0.00s
+         yok — BEKLENEN: bu depo MAVROS kullanmaz, pymavlink köprüsü /mav/... yayınlar (ros2_ws/src/auv_mav_bridge/package.xml:6)
+  [ WARN ] /mavros/global_position/global (MAVROS uyumluluk)            0.00s
+         yok — BEKLENEN: bu depo MAVROS kullanmaz, pymavlink köprüsü /mav/... yayınlar (ros2_ws/src/auv_mav_bridge/package.xml:6)
+
+── C) SENSÖR VERİ AKIŞI (ROS 2) ──────────────────────────────────
+  [ PASS ] /mav/depth — Bar30 derinlik (m, aşağı +)                    10.00s
+         21 mesaj · 2.0 Hz · min=0.006 ort=0.006 max=0.006
+  [ PASS ] /mav/water_temp — Bar30 su sıcaklığı (°C)                   10.00s
+         21 mesaj · 2.0 Hz · min=45.860 ort=45.888 max=45.920
+  [ WARN ] /mav/board_temp — CUAV ADC kart sıcaklığı (°C) — SCALED_PR  10.00s
+         düğüm yayında ama 10 sn'de veri gelmedi (TAKILI kabul edildi)
+  [ PASS ] /mav/rangefinder — Ping sonar mesafe (m)                    10.00s
+         30 mesaj · 3.0 Hz · min=54.580 ort=79.604 max=94.420
+  [ SKIP ] /mav/gps — GPS NavSatFix                                     0.00s
+         seçilmedi — takılı değil kabul (bu turda test yok)
+  [ SKIP ] /mav/gps_info — GPS/RTK fix tipi + uydu sayısı               0.00s
+         seçilmedi — takılı değil kabul (bu turda test yok)
+  [ SKIP ] /mav/leak — Sızıntı (MANDALLI, yalnız True yayınlanır)       0.00s
+         seçilmedi — takılı değil kabul (bu turda test yok)
+  [ SKIP ] /mav/battery — Batarya gerilimi (V)                          0.00s
+         seçilmedi — takılı değil kabul (bu turda test yok)
+  [ SKIP ] /zed/zed_node/rgb/color/rect/image/compressed — ZED 2i RGB   0.00s
+         seçilmedi — takılı değil kabul (bu turda test yok)
+  [ SKIP ] /zed/zed_node/imu/data — ZED 2i IMU                          0.00s
+         seçilmedi — takılı değil kabul (bu turda test yok)
+  [ SKIP ] /zed/zed_node/odom — ZED 2i görsel odometri                  0.00s
+         seçilmedi — takılı değil kabul (bu turda test yok)
+
+── C) SENSÖR VERİ AKIŞI (ROS dışı yollar) ────────────────────────
+  [ SKIP ] Bar30 I2C yedek yolu (0x76)                                  0.02s
+         smbus2 kurulu değil (pip install smbus2) · veri yolları: /dev/i2c-0, /dev/i2c-1, /dev/i2c-2, /dev/i2c-4, /dev/i2c-5, /dev/i2c-7
+
+── E) GÜVENLİK DENETİMİ (aktüatör dokunulmadı) ───────────────────
+  [ PASS ] direct_output kurtarma işareti                               0.00s
+         işaret dosyası yok (temiz durum)
+  [ WARN ] Yayıncı sayımı /mav/manual_control                           0.00s
+         1 yayıncı var — normalde yalnız 'mission' düğümüdür; beklenmiyorsa araç yanında kimse olmadığından emin ol
+  [ WARN ] Yayıncı sayımı /mav/cmd/motor_test                           0.00s
+         1 yayıncı var — normalde yalnız 'mission' düğümüdür; beklenmiyorsa araç yanında kimse olmadığından emin ol
+  [ WARN ] Yayıncı sayımı /mav/cmd/direct_output                        0.00s
+         1 yayıncı var — normalde yalnız 'mission' düğümüdür; beklenmiyorsa araç yanında kimse olmadığından emin ol
+  [ WARN ] Yayıncı sayımı /mav/cmd/arm                                  0.00s
+         1 yayıncı var — normalde yalnız 'mission' düğümüdür; beklenmiyorsa araç yanında kimse olmadığından emin ol
+  [ WARN ] Yayıncı sayımı /mav/cmd/mode                                 0.00s
+         1 yayıncı var — normalde yalnız 'mission' düğümüdür; beklenmiyorsa araç yanında kimse olmadığından emin ol
+
+══════════════════════════════════════════════════════════════════════════
+  ÖZET
+  ──────────────────────────────────────────────────────────────────────
+  PASS :  34      FAIL :   0      WARN :  13      SKIP :  10
+  Toplam test  : 57
+  Toplam süre  : 10.75 sn  (bütçe 55 sn)
+  Log dosyası  : /home/qayra/auv/logs/health_check_20260728_190601.log
+══════════════════════════════════════════════════════════════════════════
+
+╔════════════════════════════════════════════════════════════════════════
+║  HABERLEŞME DURUMU  (statik ağ + kart erişilebilirliği)
+╚════════════════════════════════════════════════════════════════════════
+  ── Genel bilgi ──
+  Ağ         : 192.168.2.0/24 (düz L2, DHCP yok, gateway yok)
+  Jetson AUV : 192.168.2.135  (enP8p1s0, statik)  · HTTP 8000 · WS 8765 · UI 8080
+  Mini ROV   : 192.168.2.2    (RPi4+Navigator/BlueOS) · mavlink2rest 6040 · WebRTC 6021
+  Kontrol PC : 192.168.2.1    (QGC 14550, panel 14552)
+  FC (CUAV)  : 192.168.2.20 (ethernet, UDP 14550) → mavlink-router → ROS köprüsü (udp 14551)
+               (USB /dev/ttyFC yedek: config/mavlink-router/main.conf ile geri alinir)
+
+  [ PASS ]  Jetson Orin NX (192.168.2.135) yanıt var · rtt 0.1 ms
+  [ PASS ]  Mini ROV (192.168.2.2)         yanıt var · rtt 0.3 ms
+  [ PASS ]  FC MAVLink linki               FC HEARTBEAT canlı — link UP
+  [ PASS ]  ROS köprüsü (8000)             HTTP 200 · 570 bayt · anahtar 10/10
+  [ PASS ]  Görev WS (8765)                TCP açık
+  [ PASS ]  ui/ panel (8080)               TCP açık
+
+  ✔ TÜM KRİTİK KARTLARLA HABERLEŞME VAR
+
+╔════════════════════════════════════════════════════════════════════════
+║  SENSÖRLER  (ad + veri akış durumu)
+╚════════════════════════════════════════════════════════════════════════
+  ● BAĞLI·VERİ AKIYOR   ◐ BAĞLANTI VAR AMA VERİ GELMİYOR   ○ BAĞLANTI YOK
+
+  ● Bar30 derinlik (m, aşağı +)        BAĞLI · VERİ AKIYOR              21 mesaj · 2.0 Hz · min=0.006 ort=0.006 
+  ● Bar30 su sıcaklığı (°C)            BAĞLI · VERİ AKIYOR              21 mesaj · 2.0 Hz · min=45.860 ort=45.88
+  ◐ SCALED_PRESSURE3                   BAĞLANTI VAR AMA VERİ GELMİYOR   
+  ● Ping sonar mesafe (m)              BAĞLI · VERİ AKIYOR              30 mesaj · 3.0 Hz · min=54.580 ort=79.60
+
+  Toplam: 3 akıyor · 1 bağlı-veri yok · 0 bağlantı yok
+
+  Not: Bu çalıştırmada hiçbir motor komutu, arm komutu veya MAVLink yazması yapılmadı.

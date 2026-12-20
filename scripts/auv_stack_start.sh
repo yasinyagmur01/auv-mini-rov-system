@@ -31,8 +31,10 @@ find "$AUV/ros2_ws" -path '*auv_*' -name '__pycache__' -type d -exec rm -rf {} +
 export RMW_IMPLEMENTATION=rmw_fastrtps_cpp
 export FASTRTPS_DEFAULT_PROFILES_FILE="$AUV/config/fastdds/udp_only.xml"
 
+set +u
 source /opt/ros/humble/setup.bash
 source "$AUV/ros2_ws/install/setup.bash"
+set -u
 
 echo "[auv-stack] mav_bridge (udpout:14551 <- mavlink-router)..."
 nohup ros2 run auv_mav_bridge bridge_node --ros-args \

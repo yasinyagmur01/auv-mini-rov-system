@@ -1,0 +1,408 @@
+[INFO] [launch]: All log files can be found below /home/qayra/.ros/log/2026-07-16-19-12-29-449241-qayra-auv-21360
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: Using common configuration file: /home/qayra/auv/ros2_ws/install/zed_wrapper/share/zed_wrapper/config/common_stereo.yaml
+[INFO] [launch.user]: Using camera configuration file: /home/qayra/auv/ros2_ws/install/zed_wrapper/share/zed_wrapper/config/zed2i.yaml
+[INFO] [launch.user]: Using Object Detection configuration file: /home/qayra/auv/ros2_ws/install/zed_wrapper/share/zed_wrapper/config/object_detection.yaml
+[INFO] [launch.user]: Using Custom Object Detection configuration file: /home/qayra/auv/ros2_ws/install/zed_wrapper/share/zed_wrapper/config/custom_object_detection.yaml
+[INFO] [launch.user]: Using ROS parameters override file: /home/qayra/auv/ros2_ws/install/auv_bringup/share/auv_bringup/config/zed2i_auv.yaml
+[INFO] [launch.user]: NITROS not installed, skipping IPC/NITROS conflict check.
+[INFO] [launch.user]: Loading ZED node `zed_node` in container `/zed/zed_container`
+[INFO] [robot_state_publisher-1]: process started with pid [21378]
+[INFO] [component_container_isolated-2]: process started with pid [21380]
+[INFO] [map_saver.py-3]: process started with pid [21382]
+[robot_state_publisher-1] [0m[INFO] [1784229151.091178496] [zed.zed_state_publisher]: got segment zed_camera_center[0m
+[robot_state_publisher-1] [0m[INFO] [1784229151.091369536] [zed.zed_state_publisher]: got segment zed_camera_link[0m
+[robot_state_publisher-1] [0m[INFO] [1784229151.091396576] [zed.zed_state_publisher]: got segment zed_left_camera_frame[0m
+[robot_state_publisher-1] [0m[INFO] [1784229151.091408416] [zed.zed_state_publisher]: got segment zed_left_camera_frame_optical[0m
+[robot_state_publisher-1] [0m[INFO] [1784229151.091418304] [zed.zed_state_publisher]: got segment zed_right_camera_frame[0m
+[robot_state_publisher-1] [0m[INFO] [1784229151.091427168] [zed.zed_state_publisher]: got segment zed_right_camera_frame_optical[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.204463712] [zed.zed_container]: Load Library: /home/qayra/auv/ros2_ws/install/zed_components/lib/libzed_camera_component.so[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.272956928] [zed.zed_container]: Found class: rclcpp_components::NodeFactoryTemplate<stereolabs::ZedCamera>[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.273098176] [zed.zed_container]: Instantiate class: rclcpp_components::NodeFactoryTemplate<stereolabs::ZedCamera>[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.401908928] [zed.zed_node]: ================================[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.402001664] [zed.zed_node]:       ZED Camera Component [0m
+[component_container_isolated-2] [0m[INFO] [1784229151.402020064] [zed.zed_node]: ================================[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.402031552] [zed.zed_node]:  * IPC: enabled[0m
+[INFO] [launch_ros.actions.load_composable_nodes]: Loaded node '/zed/zed_node' in container '/zed/zed_container'
+[component_container_isolated-2] [0m[INFO] [1784229151.452300800] [zed.zed_node]:  * namespace: /zed[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.452398976] [zed.zed_node]:  * node name: zed_node[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.452420128] [zed.zed_node]: ================================[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.452434944] [zed.zed_node]: Starting node initialization...[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.452486560] [zed.zed_node]: === DEBUG parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.452781600] [zed.zed_node]:  * SDK Verbose: 1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.452913440] [zed.zed_node]:  * Use Pub Timestamps: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.452998240] [zed.zed_node]:  * SDK Verbose File: [0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453092704] [zed.zed_node]:  * Debug Common: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453169600] [zed.zed_node]:  * Debug Dynamic Parameters: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453238048] [zed.zed_node]:  * Debug Grab (low level): FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453301056] [zed.zed_node]:  * Debug Simulation: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453362944] [zed.zed_node]:  * Debug Video/Depth: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453435264] [zed.zed_node]:  * Debug Control settings: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453495520] [zed.zed_node]:  * Debug Point Cloud: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453557408] [zed.zed_node]:  * Debug TF: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453618304] [zed.zed_node]:  * Debug Positional Tracking: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453685024] [zed.zed_node]:  * Debug GNSS: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453750624] [zed.zed_node]:  * Debug sensors: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453811392] [zed.zed_node]:  * Debug Mapping: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453863040] [zed.zed_node]:  * Debug Object Detection: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453914272] [zed.zed_node]:  * Debug Body Tracking: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.453974496] [zed.zed_node]:  * Debug Streaming: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454025120] [zed.zed_node]:  * Debug ROI: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454076224] [zed.zed_node]:  * Debug Nitros: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454126848] [zed.zed_node]:  * Debug Advanced: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454166112] [zed.zed_node]: === TOPIC selection parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454227584] [zed.zed_node]:  * Publish Status: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454284256] [zed.zed_node]:  * Image format: BGRA 32-bit[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454336288] [zed.zed_node]:  * Publish Left/Right images: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454387584] [zed.zed_node]:  * Publish Raw images: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454450496] [zed.zed_node]:  * Publish Gray images: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454503072] [zed.zed_node]:  * Publish RGB image: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454555424] [zed.zed_node]:  * Publish Stereo image: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454607680] [zed.zed_node]:  * Publish ROI Mask image: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454668704] [zed.zed_node]:  * Publish Depth Map: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454722272] [zed.zed_node]:  * Publish Depth Info: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454774112] [zed.zed_node]:  * Publish Point Cloud: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454825952] [zed.zed_node]:  * Publish Depth Confidence: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454883072] [zed.zed_node]:  * Publish Disparity: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454935520] [zed.zed_node]:  * Publish IMU: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.454986080] [zed.zed_node]:  * Publish IMU Raw: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455048800] [zed.zed_node]:  * Publish LeftCam/IMU Transf.: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455108704] [zed.zed_node]:  * Publish Magnetometer: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455164512] [zed.zed_node]:  * Publish Barometer: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455220768] [zed.zed_node]:  * Publish Temperature: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455278336] [zed.zed_node]:  * Publish Odometry/Pose: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455404928] [zed.zed_node]:  * Publish Pose with Covariance: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455467968] [zed.zed_node]:  * Publish Camera Path: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455525344] [zed.zed_node]:  * Publish Detection Plane: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455605728] [zed.zed_node]: === SVO RECORDING parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455673792] [zed.zed_node]:  * SVO Encoding preset: DEFAULT[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455706016] [zed.zed_node]: === SVO INPUT parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455766432] [zed.zed_node]:  * SVO input: DISABLED[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455790560] [zed.zed_node]: === LOCAL STREAMING parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455845536] [zed.zed_node]:  * Local stream input: DISABLED[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455863584] [zed.zed_node]: === GENERAL parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.455932352] [zed.zed_node]:  * Camera model: zed2i - ZED 2i[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456002816] [zed.zed_node]:  * Camera name: zed[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456068672] [zed.zed_node]:  * Camera SN: 0[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456127424] [zed.zed_node]:  * Camera ID: -1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456182368] [zed.zed_node]:  * Camera timeout [sec]: 5[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456246144] [zed.zed_node]:  * Camera reconnection temptatives: 5[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456305728] [zed.zed_node]:  * Camera framerate: 30[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456361024] [zed.zed_node]:  * GPU ID: -1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456430048] [zed.zed_node]:  * Asynchronous image retrieval: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456496768] [zed.zed_node]:  * Image Validity Check: 1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456576640] [zed.zed_node]:  * Camera resolution: HD720[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456644512] [zed.zed_node]:  * Publishing resolution: NATIVE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456702944] [zed.zed_node]:  * OpenCV custom calibration: [0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456767616] [zed.zed_node]:  * Camera self calibration: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456822880] [zed.zed_node]:  * Camera flip: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456930560] [zed.zed_node]:  * Publish framerate [Hz]:  0 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.456998912] [zed.zed_node]:  * Grab Compute Capping FPS: 0[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.458846560] [zed.zed_node]:  * SDK Monotonic Clock: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.458916064] [zed.zed_node]: === VIDEO parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.459222080] [zed.zed_node]:  * Brightness: 4 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.462530208] [zed.zed_node]:  * Contrast: 4 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.463085568] [zed.zed_node]:  * Hue: 0 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.463798688] [zed.zed_node]:  * Saturation: 4 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.464411616] [zed.zed_node]:  * Sharpness: 4 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.464874112] [zed.zed_node]:  * Gamma: 8 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.469467008] [zed.zed_node]:  * Auto Exposure/Gain: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.470431040] [zed.zed_node]:  * Exposure: 80 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.471098656] [zed.zed_node]:  * Gain: 80 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.471590176] [zed.zed_node]:  * Auto White Balance: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.472006720] [zed.zed_node]:  * White Balance Temperature: 42 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.472086784] [zed.zed_node]: === DEPTH parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.472586432] [zed.zed_node]:  * Depth mode: NEURAL LIGHT [4][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.473022848] [zed.zed_node]:  * Min depth [m]: 0.3[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.473427168] [zed.zed_node]:  * Max depth [m]: 8[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.473832448] [zed.zed_node]:  * Depth Stabilization: -1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.474432480] [zed.zed_node]:  * OpenNI mode (16bit depth): FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.474857600] [zed.zed_node]:  * Point cloud rate [Hz]: 10[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.475251328] [zed.zed_node]:  * Point cloud resolution: COMPACT[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.475645440] [zed.zed_node]:  * Voxel Point Cloud: FALSE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.476036992] [zed.zed_node]:  * Voxel Size [mm]: -1 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.476427968] [zed.zed_node]:  * Voxel Resolution Mode: STEREO_UNCERTAINTY[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.476857056] [zed.zed_node]:  * Voxel Resolution Scale: 0.2 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.477275648] [zed.zed_node]:  * Depth Confidence: 95 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.477736992] [zed.zed_node]:  * Depth Texture Confidence: 100 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.478161152] [zed.zed_node]:  * Remove saturated areas: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.478213664] [zed.zed_node]: === POSITIONAL TRACKING parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.478601024] [zed.zed_node]:  * Map frame id: map[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.478997024] [zed.zed_node]:  * Odometry frame id: odom[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.479399744] [zed.zed_node]:  * Positional tracking enabled: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.479824480] [zed.zed_node]:  * Positional tracking mode: GEN 1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.480227104] [zed.zed_node]:  * Broadcast Odometry TF: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.480619008] [zed.zed_node]:  * Broadcast Pose TF: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.481038432] [zed.zed_node]:  * Depth minimum range: 0[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.481488672] [zed.zed_node]:  * TF timestamp offset: 0 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.481927392] [zed.zed_node]:  * Path publishing rate: 2 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.482474560] [zed.zed_node]:  * Path history lenght: -1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.482982784] [zed.zed_node]:  * Initial pose: [0,0,0,0,0,0,][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.483408288] [zed.zed_node]:  * Area Memory: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.484252416] [zed.zed_node]:  * Area Memory File: [0m
+[component_container_isolated-2] [0m[INFO] [1784229151.484694272] [zed.zed_node]:  * Enable Localization Only: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.485149440] [zed.zed_node]:  * Save Area Memory on closing: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.485595264] [zed.zed_node]:  * Camera is static: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.486135456] [zed.zed_node]:  * Gravity as origin: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.486853568] [zed.zed_node]:  * IMU Fusion: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.487259648] [zed.zed_node]:  * Floor Alignment: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.487666496] [zed.zed_node]:  * Reset Odometry with Loop Closure: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.488073536] [zed.zed_node]:  * Publish 3D Landmarks: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.488494304] [zed.zed_node]:  * Publish Landmark Skip Frame: [0m
+[component_container_isolated-2] [0m[INFO] [1784229151.488903552] [zed.zed_node]:  * 2D mode: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.489615488] [zed.zed_node]:  * Reset pose with SVO loop: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.489674112] [zed.zed_node]: === GNSS FUSION parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.490094080] [zed.zed_node]:  * GNSS fusion enabled: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.490140512] [zed.zed_node]: === REGION OF INTEREST parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.490550560] [zed.zed_node]:  * Automatic ROI generation: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.491437216] [zed.zed_node]:  * Manual ROI polygon: [][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.491605120] [zed.zed_node]: === SENSORS STACK parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.492301376] [zed.zed_node]:  * Broadcast IMU TF [not for ZED]: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.492735936] [zed.zed_node]:  * Sensors Camera Sync: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.493212704] [zed.zed_node]:  * Sensors publishing rate [Hz]: 100 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.493263680] [zed.zed_node]: === Spatial Mapping parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.493679904] [zed.zed_node]:  * Spatial Mapping Enabled: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.494128320] [zed.zed_node]:  * Spatial Mapping resolution [m]: 0.05[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.494560832] [zed.zed_node]:  * 3D Max Mapping range [m]: 8[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.494988704] [zed.zed_node]:  * Map publishing rate [Hz]: 1 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.495421024] [zed.zed_node]:  * Clicked point topic: /clicked_point[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.495860256] [zed.zed_node]:  * Plane Det. Max Dist. Thresh.: 0.15[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.496281504] [zed.zed_node]:  * Plane Det. Normals Sim. Thresh.: 15[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.496347840] [zed.zed_node]: === OBJECT DETECTION parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.496753248] [zed.zed_node]:  * Object Det. enabled: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.497184288] [zed.zed_node]:  * Object Det. allow reduced precision: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.497618688] [zed.zed_node]:  * Object Det. maximum range [m]: 40[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.498031840] [zed.zed_node]:  * Object Det. prediction timeout [sec]: 2[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.498446976] [zed.zed_node]:  * Object Det. tracking: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.498888608] [zed.zed_node]:  * Object Filtering mode: NMS3D[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.499340096] [zed.zed_node]:  * Object Det. model: MULTI CLASS BOX FAST[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.499821728] [zed.zed_node]:  * MultiClassBox people: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.500252448] [zed.zed_node]:  * MultiClassBox vehicles: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.500679296] [zed.zed_node]:  * MultiClassBox bags: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.501163520] [zed.zed_node]:  * MultiClassBox animals: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.501605152] [zed.zed_node]:  * MultiClassBox electronics: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.502026144] [zed.zed_node]:  * MultiClassBox fruits and vegetables: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.502439296] [zed.zed_node]:  * MultiClassBox sport-related objects: TRUE [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.502886272] [zed.zed_node]:  * MultiClassBox people confidence: 65 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.503330656] [zed.zed_node]:  * MultiClassBox vehicles confidence: 60 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.504017760] [zed.zed_node]:  * MultiClassBox bags confidence: 40 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.504450240] [zed.zed_node]:  * MultiClassBox animals confidence: 40 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.504879456] [zed.zed_node]:  * MultiClassBox electronics confidence: 45 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.505336608] [zed.zed_node]:  * MultiClassBox fruits and vegetables confidence: 50 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.505767712] [zed.zed_node]:  * MultiClassBox sport-related objects confidence: 30 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.505823904] [zed.zed_node]: === Body Track. parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.506242464] [zed.zed_node]:  * Body Track. enabled: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.506689632] [zed.zed_node]:  * Body Track. model: HUMAN BODY MEDIUM[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.507144448] [zed.zed_node]:  * Body Track. format: BODY 38[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.507572896] [zed.zed_node]:  * Body Track. allow reduced precision: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.508008064] [zed.zed_node]:  * Body Track. maximum range [m]: 15[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.508443744] [zed.zed_node]:  * Body Track. KP selection: FULL[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.508872928] [zed.zed_node]:  * Body fitting: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.509306720] [zed.zed_node]:  * Body joints tracking: TRUE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.509751744] [zed.zed_node]:  * Body Track. prediction timeout [sec]: 0.5[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.510176736] [zed.zed_node]:  * Body Track. confidence thresh.: 50 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.510605376] [zed.zed_node]:  * Body Track. min. KP thresh.: 5 [DYNAMIC][0m
+[component_container_isolated-2] [0m[INFO] [1784229151.510659904] [zed.zed_node]: === STREAMING SERVER parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.513427712] [zed.zed_node]:  * Streaming Server enabled: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.513951296] [zed.zed_node]:  * Stream codec: H265[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.514410848] [zed.zed_node]:  * Stream port: 30000[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.514852192] [zed.zed_node]:  * Stream bitrate: 12500[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.515294752] [zed.zed_node]:  * Stream GOP size: -1[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.515738016] [zed.zed_node]:  * Stream Chunk size: 16084[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.516172320] [zed.zed_node]:  * Adaptive bitrate: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.516597344] [zed.zed_node]:  * Target frame rate:0[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.516651872] [zed.zed_node]: === ADVANCED parameters ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.517073984] [zed.zed_node]:  * Change thread priority: FALSE[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.517208640] [zed.zed_node]: === SERVICES ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.519726816] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/reset_odometry'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.521710304] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/reset_pos_tracking'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.524354336] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/set_pose'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.526647104] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/save_area_memory'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.530720704] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/enable_obj_det'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.533854880] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/enable_body_trk'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.535958272] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/enable_mapping'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.538055872] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/enable_streaming'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.540292544] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/start_svo_rec'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.542316864] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/stop_svo_rec'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.544265024] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/set_roi'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.546274016] [zed.zed_node]:  * Advertised on service: '/zed/zed_node/reset_roi'[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.546341088] [zed.zed_node]: === STARTING CAMERA ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.546370752] [zed.zed_node]: ZED SDK Version: 5.4.0 - Build 115927_a75bfaef_3175036[0m
+[component_container_isolated-2] [0m[INFO] [1784229151.557951328] [zed.zed_node]: === CAMERA OPENING ===[0m
+[map_saver.py-3] [0m[INFO] [1784229151.654362016] [map_saver]: Harita kaydedici hazir: topic=/zed/zed_node/mapping/fused_cloud cikti=/data/maps autosave=60.0s[0m
+[component_container_isolated-2] [2026-07-16 19:12:32 UTC][ZED][INFO] Logging level INFO
+[component_container_isolated-2] (Argus) Error EndOfFile: Unexpected error in reading socket (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 277)
+[component_container_isolated-2] (Argus) Error EndOfFile: Receive worker failure, notifying 1 waiting threads (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 350)
+[component_container_isolated-2] (Argus) Error InvalidState: Argus client is exiting with 1 outstanding client threads (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadCore(), line 366)
+[component_container_isolated-2] (Argus) Error EndOfFile: Client thread received an error from socket (in src/rpc/socket/client/ClientSocketManager.cpp, function send(), line 145)
+[component_container_isolated-2] (Argus) Error EndOfFile: Receiving thread terminated with error (in src/rpc/socket/client/ClientSocketManager.cpp, function recvThreadWrapper(), line 379)
+[component_container_isolated-2] (Argus) Error EndOfFile:  (propagating from src/rpc/socket/client/SocketClientDispatch.cpp, function dispatch(), line 92)
+[component_container_isolated-2] (Argus) Error FileOperationFailed: Connecting to nvargus-daemon failed: Connection refused (in src/rpc/socket/client/SocketClientDispatch.cpp, function openSocketConnection(), line 205)
+[component_container_isolated-2] (Argus) Error FileOperationFailed: Cannot create camera provider (in src/rpc/socket/client/SocketClientDispatch.cpp, function createCameraProvider(), line 107)
+[component_container_isolated-2] [2026-07-16 19:12:33 UTC][ZED][INFO] [Init]  Camera successfully opened.
+[component_container_isolated-2] [2026-07-16 19:12:33 UTC][ZED][INFO] [Init]  Camera FW version: 1523
+[component_container_isolated-2] [2026-07-16 19:12:33 UTC][ZED][INFO] [Init]  Video mode: HD720@30
+[component_container_isolated-2] [2026-07-16 19:12:33 UTC][ZED][INFO] [Init]  Serial Number: S/N 30977519
+[component_container_isolated-2] [2026-07-16 19:12:33 UTC][ZED][INFO] [Init]  Depth mode selected: NEURAL LIGHT. Ensure this mode matches your application's performance and accuracy requirements. See https://www.stereolabs.com/docs/depth-sensing/depth-modes for help.
+[component_container_isolated-2] [0m[INFO] [1784229154.297683552] [zed.zed_node]:  * ZED SDK running on GPU #0[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.297802240] [zed.zed_node]:  * Camera Model  -> ZED 2i[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.297826176] [zed.zed_node]:  * Serial Number -> 30977519[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.297982880] [zed.zed_node]:  * Focal Length	-> 3.81304 mm[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298033984] [zed.zed_node]:  * Input	-> USB[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298061088] [zed.zed_node]:  * Camera FW Version  -> 1523[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298079808] [zed.zed_node]:  * Sensors FW Version -> 778[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298099904] [zed.zed_node]:  * Camera grab size -> 1280x720[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298112544] [zed.zed_node]:  * Color/Depth publishing size -> 1280x720[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298124896] [zed.zed_node]:  * Point Cloud publishing size -> 448x256[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298160064] [zed.zed_node]: === TF FRAMES ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298177856] [zed.zed_node]:  * Map			-> map[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298188736] [zed.zed_node]:  * Odometry		-> odom[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298199040] [zed.zed_node]:  * Base			-> zed_camera_link[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298209408] [zed.zed_node]:  * Camera		-> zed_camera_center[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298219296] [zed.zed_node]:  * Left			-> zed_left_camera_frame[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298229344] [zed.zed_node]:  * Left Optical		-> zed_left_camera_frame_optical[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298239552] [zed.zed_node]:  * Right			-> zed_right_camera_frame[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298249312] [zed.zed_node]:  * Right Optical		-> zed_right_camera_frame_optical[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298276416] [zed.zed_node]:  * Depth			-> zed_left_camera_frame[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298287936] [zed.zed_node]:  * Depth Optical		-> zed_left_camera_frame_optical[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298297824] [zed.zed_node]:  * Point Cloud		-> zed_left_camera_frame[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298316384] [zed.zed_node]:  * IMU			-> zed_imu_link[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298327424] [zed.zed_node]:  * Barometer		-> zed_camera_center[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298337152] [zed.zed_node]:  * Magnetometer		-> zed_imu_link[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298346880] [zed.zed_node]:  * Left Temperature	-> zed_left_camera_frame[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298356256] [zed.zed_node]:  * Right Temperature	-> zed_right_camera_frame[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.298407872] [zed.zed_node]: === PUBLISHED TOPICS ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.302041952] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/status/health[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.303914528] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/status/heartbeat[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.306406560] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/rgb/color/rect/image [IPC type-adapted zero-copy][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.453048320] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/rgb/color/rect/image[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.453156864] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/rgb/color/rect/image/compressed [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.453181536] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/rgb/color/rect/image/theora [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.455475104] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/left/color/rect/image [IPC type-adapted zero-copy][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.461464128] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/left/color/rect/image[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.461552192] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/left/color/rect/image/compressed [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.461576544] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/left/color/rect/image/theora [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.462400416] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/right/color/rect/image [IPC type-adapted zero-copy][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.465958624] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/right/color/rect/image[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.466031296] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/right/color/rect/image/compressed [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.466057184] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/right/color/rect/image/theora [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.467703424] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/depth/depth_registered [IPC type-adapted zero-copy][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.476750240] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/depth/depth_registered[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.476845152] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/depth/depth_registered/compressedDepth [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.477751584] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/confidence/confidence_map [IPC type-adapted zero-copy][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.478847904] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/confidence/confidence_map[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.478902432] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/confidence/confidence_map/compressedDepth [image_transport][0m
+[component_container_isolated-2] [0m[INFO] [1784229154.480497472] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/rgb/color/rect/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.481607680] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/rgb/color/rect/image/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.482609856] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/left/color/rect/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.483491328] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/left/color/rect/image/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.484416480] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/right/color/rect/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.485362912] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/right/color/rect/image/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.486284352] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/depth/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.487220960] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/depth/depth_registered/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.488184096] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/confidence/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.489135072] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/confidence/confidence_map/camera_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.490356256] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/depth/depth_info[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.506431488] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/point_cloud/cloud_registered[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.508101696] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/pose[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.509854464] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/pose_with_covariance[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.511413408] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/pose/status[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.513938944] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/odom[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.515425920] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/path_map[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.522045216] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/path_odom[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.532082304] [zed.zed_node]: Advertised on topic /zed/zed_node/mapping/fused_cloud @ 1 Hz[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.534539872] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/imu/data[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.536139552] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/imu/data_raw[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.538105696] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/temperature/imu[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.540199168] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/imu/mag[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.542143488] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/atm_press[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.543685760] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/temperature/left[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.545321440] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/temperature/right[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.547192800] [zed.zed_node]:  * Advertised on topic: /zed/zed_node/left_cam_imu_transform[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.547286272] [zed.zed_node]: Camera-IMU Translation: 
+[component_container_isolated-2]  -0.002 -0.023061 0.000217[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.547413472] [zed.zed_node]: Camera-IMU Rotation:
+[component_container_isolated-2] FFFF5EB7BDA8
+[component_container_isolated-2] 0.999939 -0.010545 0.003236
+[component_container_isolated-2] 0.010498 0.999843 0.014261
+[component_container_isolated-2] -0.003386 -0.014226 0.999893
+[component_container_isolated-2] [0m
+[component_container_isolated-2] [0m[INFO] [1784229154.547447136] [zed.zed_node]: === Subscribers ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.549682016] [zed.zed_node]:  * Plane detection: '/clicked_point'[0m
+[component_container_isolated-2] [0m[INFO] [1784229154.707704064] [zed.zed_node]: === zed started ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.002947296] [zed.zed_node]: === Starting Positional Tracking ===[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003228384] [zed.zed_node]:  * Waiting for valid static transformations...[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003485696] [zed.zed_node]:  Static transform ref. CMOS Sensor to Base [zed_left_camera_frame -> zed_camera_link][0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003548224] [zed.zed_node]:   * Translation: {0.010,-0.060,-0.015}[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003588544] [zed.zed_node]:   * Rotation: {0.000,-0.000,0.000}[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003656544] [zed.zed_node]:  Static transform ref. CMOS Sensor to Camera Center [zed_left_camera_frame -> zed_camera_center][0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003687008] [zed.zed_node]:   * Translation: {0.010,-0.060,0.000}[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003714304] [zed.zed_node]:   * Rotation: {0.000,-0.000,0.000}[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003799200] [zed.zed_node]:  Static transform Camera Center to Base [zed_camera_center -> zed_camera_link][0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003828832] [zed.zed_node]:   * Translation: {0.000,0.000,-0.015}[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.003855104] [zed.zed_node]:   * Rotation: {0.000,-0.000,0.000}[0m
+[component_container_isolated-2] [0m[INFO] [1784229155.004989472] [zed.zed_node]: Initial ZED left camera pose (ZED pos. tracking): [0m
+[component_container_isolated-2] [0m[INFO] [1784229155.005063552] [zed.zed_node]:  * T: [-0.01,0.06,0.015][0m
+[component_container_isolated-2] [0m[INFO] [1784229155.005110048] [zed.zed_node]:  * Q: [0,0,0,1][0m
+[component_container_isolated-2] [0m[INFO] [1784229155.130062720] [zed.zed_node]: === Starting Spatial Mapping ===[0m
+[component_container_isolated-2] [2026-07-16 19:12:35 UTC][ZED][INFO] init
+[component_container_isolated-2] [0m[INFO] [1784229157.204251712] [zed.zed_node]:  * Resolution: 0.05 m[0m
+[component_container_isolated-2] [0m[INFO] [1784229157.204368128] [zed.zed_node]:  * Max Mapping Range: 8 m[0m
+[component_container_isolated-2] [0m[INFO] [1784229157.204390336] [zed.zed_node]:  * Map point cloud publishing rate: 1 Hz[0m
+[map_saver.py-3] [0m[INFO] [1784229211.630246368] [map_saver]: Otomatik kayit: 10786 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229271.630510048] [map_saver]: Otomatik kayit: 13339 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229331.630565088] [map_saver]: Otomatik kayit: 15458 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229391.630848384] [map_saver]: Otomatik kayit: 15609 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229451.629879232] [map_saver]: Otomatik kayit: 15611 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229511.631756480] [map_saver]: Otomatik kayit: 18212 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229571.633730464] [map_saver]: Otomatik kayit: 18377 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229631.632469824] [map_saver]: Otomatik kayit: 18452 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229691.636250752] [map_saver]: Otomatik kayit: 18837 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229751.632229760] [map_saver]: Otomatik kayit: 18891 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229811.633197024] [map_saver]: Otomatik kayit: 30756 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229871.633987840] [map_saver]: Otomatik kayit: 31432 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229931.637209088] [map_saver]: Otomatik kayit: 31648 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784229991.637705728] [map_saver]: Otomatik kayit: 53288 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230051.646073920] [map_saver]: Otomatik kayit: 99023 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230111.643635264] [map_saver]: Otomatik kayit: 101402 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230171.647953024] [map_saver]: Otomatik kayit: 101347 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230231.650194048] [map_saver]: Otomatik kayit: 101408 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230291.652487840] [map_saver]: Otomatik kayit: 101475 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230351.640032416] [map_saver]: Otomatik kayit: 101532 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230411.645132992] [map_saver]: Otomatik kayit: 101896 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230471.655548032] [map_saver]: Otomatik kayit: 102970 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230531.647592608] [map_saver]: Otomatik kayit: 104933 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230591.648030624] [map_saver]: Otomatik kayit: 105528 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230651.652875264] [map_saver]: Otomatik kayit: 105963 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230711.673858688] [map_saver]: Otomatik kayit: 109572 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230771.648002880] [map_saver]: Otomatik kayit: 111341 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230831.644855648] [map_saver]: Otomatik kayit: 112482 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230891.647995136] [map_saver]: Otomatik kayit: 113338 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784230951.655771840] [map_saver]: Otomatik kayit: 113650 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231011.655141792] [map_saver]: Otomatik kayit: 113735 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231071.651024544] [map_saver]: Otomatik kayit: 113981 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231131.650404992] [map_saver]: Otomatik kayit: 114196 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231191.648855360] [map_saver]: Otomatik kayit: 114375 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231251.688161248] [map_saver]: Otomatik kayit: 421302 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231311.708638144] [map_saver]: Otomatik kayit: 425528 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231371.710292224] [map_saver]: Otomatik kayit: 475105 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231431.711409504] [map_saver]: Otomatik kayit: 475162 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231491.692817376] [map_saver]: Otomatik kayit: 476217 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231551.722869728] [map_saver]: Otomatik kayit: 516292 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231611.710764128] [map_saver]: Otomatik kayit: 534269 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231671.719129632] [map_saver]: Otomatik kayit: 540708 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231731.702605696] [map_saver]: Otomatik kayit: 540499 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231791.703366048] [map_saver]: Otomatik kayit: 540517 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231851.702405856] [map_saver]: Otomatik kayit: 540488 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231911.724079360] [map_saver]: Otomatik kayit: 534375 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784231971.699938208] [map_saver]: Otomatik kayit: 534379 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232031.714692512] [map_saver]: Otomatik kayit: 535074 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232091.706607968] [map_saver]: Otomatik kayit: 540797 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232151.715617952] [map_saver]: Otomatik kayit: 540812 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232211.704804672] [map_saver]: Otomatik kayit: 540816 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232271.694444352] [map_saver]: Otomatik kayit: 538744 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232331.724983616] [map_saver]: Otomatik kayit: 546819 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232391.714799904] [map_saver]: Otomatik kayit: 543525 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232451.707064096] [map_saver]: Otomatik kayit: 548076 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232511.694869184] [map_saver]: Otomatik kayit: 545494 nokta -> /data/maps/fused_map_latest.ply[0m
+[map_saver.py-3] [0m[INFO] [1784232571.702745760] [map_saver]: Otomatik kayit: 544052 nokta -> /data/maps/fused_map_latest.ply[0m
