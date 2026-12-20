@@ -2,6 +2,12 @@
 # Windows'tan düzenleme/scp CRLF sokup sahte git "M" farkları üretiyordu — bu onu bitirir.
 * text=auto eol=lf
 
+# İSTİSNA: Windows batch dosyaları CRLF ZORUNLU. LF ile cmd.exe her satırın
+# ilk karakterlerini yiyor ("chcp"->"cp", "setlocal"->"tlocal") ve `saha` bozulur.
+# 2026-08-02'de bizzat yaşandı; üstteki eol=lf kuralı saha.cmd'yi kırıyordu.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
 # İkili dosyalar (normalize edilmez)
 *.png  binary
 *.jpg  binary

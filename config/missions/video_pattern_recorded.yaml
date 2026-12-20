@@ -1,0 +1,45 @@
+# VIDEO CEKIM VARYANTI — Ileri Kategori otonom desen (sartname 2.4.3.3)
+#
+# video_pattern.yaml'dan FARKI (iki kritik degisiklik):
+#   1. SURFACE ADIMI YOK. Sartname: "Gosterimin herhangi bir yerinde aracin su
+#      yuzeyine cikmasi yasaktir." Orijinal YAML sonunda `surface` var; kayit
+#      sirasinda calisirsa videonun son saniyelerinde arac yuzeye cikar ve bu
+#      tek basina puan kaybi/diskalifiye sebebidir. Desen kutuya donusle biter,
+#      `disarm` ile motorlar durur. Arac (hafif pozitif yuzerlikte) kendiliginden
+#      yavasca yukselir; KAYIT O ANDAN ONCE KESILIR.
+#   2. HAVUZA GORE KUCULTULDU. Havuz 10 x 15 m. Sartname SUREYI sinirliyor
+#      (>= 15 sn/bacak), MESAFEYI degil -> yavaslamak bedava. speed 0.40 -> 0.28
+#      ile kare ~6.7 m'den ~4.6 m'ye iner. Gercek hiz tablodakinin iki kati
+#      cikarsa bile (speed_table.csv "KABA TAHMINDIR" diyor) havuza sigar.
+#
+# GEOMETRI (speed_table.csv ile: throttle 280 -> ~0.23 m/s)
+#   Bacak 2,3 : 16.0 sn x 0.23 = 3.68 m
+#   Daire     : forward 0.30 (throttle 300 -> 0.25 m/s), yaw_rate 0.25
+#               (r=250 -> 15 der/s = 0.2618 rad/s)
+#               cap = 2 x 0.25 / 0.2618 = ~1.91 m   (kural: >= 1.00 m, %91 pay)
+#   Bacak 1,4 : 16.0 + telafi. 450 derecelik donusun cikisi giristen bir daire
+#               yaricapi (0.955 m) kadar capraz kayar; telafi = 0.955 / 0.23
+#               = 4.15 sn -> 20.2 sn. Bacaklar uzatilabilir (kural: >= 15 sn).
+#   Ayak izi  : ~4.6 x 4.6 m -> 10 m'lik kenarda her yanda ~2.7 m pay.
+#
+# DAIRE NEDEN 1.25 TUR: 450 derece hem "en az 1 tur" kuralini saglar hem de
+# karenin ucuncu 90 derecelik donusunu tek harekette yapar.
+#
+# HAVUZDA OLCULDUKTAN SONRA: gercek hiz ve gercek yaw hizi olculunce bu
+# degerler guncellenecek (bkz. video-gorev/README.md).
+steps:
+  - {type: countdown, seconds: 10}      # baslat komutundan sonra el cekme suresi
+  - {type: arm}
+  - {type: set_mode, mode: ALT_HOLD}
+  - {type: set_depth, depth_m: 0.5}     # AYAR: havuz derinligine gore
+  # 1. bacak: daire kiris kaymasini telafi icin uzun (16.0 + 4.15)
+  - {type: drive, seconds: 20.2, speed: 0.28}
+  - {type: turn, delta_deg: 90}
+  - {type: drive, seconds: 16, speed: 0.28}
+  - {type: spin, turns: 1.25, yaw_rate: 0.25, forward: 0.30}
+  - {type: drive, seconds: 16, speed: 0.28}
+  - {type: turn, delta_deg: 90}
+  # 4. bacak: telafi icin uzun
+  - {type: drive, seconds: 20.2, speed: 0.28}
+  - {type: disarm}
+  # SURFACE YOK - bilincli. Yukaridaki 1 numarali nota bak.

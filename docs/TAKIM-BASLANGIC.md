@@ -17,11 +17,13 @@ cd jetson
 python3 ros2_web_bridge.py --demo
 ```
 Tarayıcıda aç:
-- `http://localhost:8000/`         → Panel (dashboard)
-- `http://localhost:8000/test`     → Motor Test
-- `http://localhost:8000/minirov`  → Mini ROV
-- `http://localhost:8000/control`  → Kontrol *(bu sayfa `web/templates/control.html`;
-  demo'da görünmesi için dosyayı `jetson/control.html`'e kopyala)*
+- `http://localhost:8000/`         → Kokpit (ana panel)
+- `http://localhost:8000/test`     → Motor Test sekmesi (aynı kokpit sayfası)
+- `http://localhost:8000/control`  → Kontrol sekmesi (aynı kokpit sayfası)
+- `http://localhost:8000/minirov`  → Mini ROV kamera (WebRTC)
+
+> `/`, `/ops`, `/control`, `/test` yollarının hepsi **aynı** dosyayı (`jetson/cockpit.html`)
+> döner; sekmeler sayfa içindedir.
 
 Demo modda **sahte sensör verisi** akar (düzen/stil için yeterli). AUV WebSocket (`:8765`)
 demo'da yok; buton/sürgü aksiyonları yanıt vermez ama tasarım tam görünür.
@@ -29,11 +31,14 @@ demo'da yok; buton/sürgü aksiyonları yanıt vermez ama tasarım tam görünü
 Saf CSS/düzen için `.html` dosyalarını tarayıcıda **doğrudan** da açabilirsin.
 
 ## 3. Ne üzerinde çalışılacak (arayüz)
-Sayfalar: `jetson/dashboard.html`, `jetson/motortest.html`, `jetson/minirov.html`,
-`web/templates/control.html`. Hepsi tek dosyada (inline CSS+JS).
+Web paneli tek dosyaya konsolide edildi: **`jetson/cockpit.html`** (inline CSS+JS; Operasyon/
+Kontrol/Motor Test sekmeleri içinde) + **`jetson/minirov.html`** (Mini ROV WebRTC izleyici).
+Servis: `jetson/ros2_web_bridge.py` (Flask :8000).
 
-**Örnek alınacak desen:** `jetson/motortest.html` scrollsuz (viewport'a sığan) düzene
-çevrildi — aynı yaklaşımı Panel ve Kontrol sayfalarına uygula:
+> Not: Eski çok-sayfalı yapı (`dashboard.html`, `motortest.html`, `web/templates/control.html`)
+> artık **yok**; hepsi `cockpit.html`'e taşındı. `web/` ve `panel/` dizinleri boştur.
+
+**Örnek alınacak desen:** scrollsuz (viewport'a sığan) düzen —
 `body{height:100vh;display:flex;flex-direction:column;overflow:hidden}` + `main` grid +
 kart-içi `overflow:auto`.
 

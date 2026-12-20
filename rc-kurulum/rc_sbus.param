@@ -1,0 +1,45 @@
+# =============================================================================
+# AT9S + SBUS ile RC surus - parametre seti
+# Hedef: CUAV V6X / ArduSub 4.7 / FRAME_CONFIG=2 (Vectored 6DOF, 8 motor)
+#
+# ISTENEN KUMANDA SEMASI
+#   Ch1 -> ileri / geri
+#   Ch2 -> saga / sola donus (yaw)
+#   Ch3 -> dalis / cikis (dikey)
+#   Ch5 -> 90 derece saga donus  (FC'de DEGIL, Jetson tetikleyicisinde okunur)
+#   Ch6 -> ARM / DISARM switch'i (asagida elle secilecek, bkz. README)
+#
+# YUKLEME: QGC > Parameters > arama kutusuna adi yaz > degeri gir > kaydet.
+# Sekiz parametre; elle girmek dosya yuklemekten hizli ve daha guvenli.
+# Bittiginde ARACI YENIDEN BASLATIN (RC_PROTOCOLS degisikligi bunu ister).
+#
+# GERI ALMA: fabrika/onceki degerler her satirin sonunda yorumda.
+# =============================================================================
+
+# --- RC girisini ac ---------------------------------------------------------
+# 1 = tum protokolleri otomatik algila (SBUS dahil). ArduPilot varsayilani.
+# SBUS'i tek basina zorlamak isterseniz 8 yazin.
+RC_PROTOCOLS,1                 # onceki: 0 (RC tamamen kapaliydi)
+
+# --- Eksen eslemesi ---------------------------------------------------------
+RCMAP_FORWARD,1                # onceki: 5   ileri/geri  -> Ch1
+RCMAP_YAW,2                    # onceki: 4   saga/sola donus -> Ch2
+RCMAP_THROTTLE,3               # onceki: 3   DEGISMEDI, dikey -> Ch3
+
+# --- Kullanilmayan eksenleri parkla -----------------------------------------
+# PITCH ve ROLL su an Ch1 ve Ch2'de. Oraya FORWARD ve YAW tasindigi icin ayni
+# stick hem "ileri git" hem "burnunu egdir" komutu uretirdi. Aracin egilmesini
+# istemiyoruz -> bu iki islevi vericinin gondermedigi yuksek kanallara park et.
+# Park edilen kanal sinyal almadigi icin notr (1500) okunur, yani etkisiz.
+RCMAP_PITCH,15                 # onceki: 1
+RCMAP_ROLL,16                  # onceki: 2
+
+# --- Yanal (strafe) ---------------------------------------------------------
+# Ch6'yi ARM switch'i yapacaksaniz LATERAL'i de parklayin (asagidaki satiri
+# kullanin). Yanal hareketi bir stick'e vermek isterseniz o kanali yazin.
+RCMAP_LATERAL,14               # onceki: 6
+
+# --- DEGISTIRMEYIN ----------------------------------------------------------
+# RC kopunca hicbir sey yapma. 2 (Disarm) yapilirsa arac dalip RC'yi
+# kaybettigi an disarm olur ve otonom gorev yarida oler.
+FS_PILOT_INPUT,0               # mevcut deger zaten 0 - dokunmayin

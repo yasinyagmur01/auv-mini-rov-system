@@ -1,0 +1,18 @@
+# AT9S kanal switch'i ile tetiklenen tek adimlik saga 90 derece donus.
+#
+# Amac: pilot yuzeyde araci elle konumlandirirken, hassas 90 derecelik donusu
+# gozle degil otopilotla yaptirmak. TurnStep KAPALI CEVRIM calisir (pruva PID,
+# tol_deg=3.0, settle_s=1.0) - yani gercekten 90 derece doner, sure tahmini
+# yapmaz. Bu yuzden pusula kalibrasyonunun dogru olmasi sart.
+#
+# Kullanim: rc_mission_trigger.py bu gorevi `start_mission` ile baslatir.
+# Adim bitince FSM IDLE'a doner, switch tekrar cevrildiginde yeniden tetiklenir.
+#
+# NOT: ARM veya mod degisikligi ICERMEZ - arac zaten pilot tarafindan ARM'li ve
+# surulur durumda olmali. Sadece donusu devralir, bitince birakir.
+#
+# UYARI: gorev calisirken mission_node /mav/manual_control yazar. Ayni anda RC
+# stick girdisi varsa cakisabilir. Donus sirasinda stick'ler NOTRDE kalmali
+# (bkz. kurulum adim 8: RC <-> MANUAL_CONTROL cakisma testi).
+steps:
+  - {type: turn, delta_deg: 90}

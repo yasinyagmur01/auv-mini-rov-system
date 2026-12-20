@@ -6,76 +6,65 @@ QGroundControl + özel **web paneli**.
 
 ---
 
-## 📌 AKTİF GÖREV — Web arayüzünü baştan yeniden tasarla (DONANIM GEREKMEZ)
+> **Saha & çalıştırma referansı için `README.md`'ye bak** — tüm başlatma/deploy/sağlık
+> testi/sorun giderme komutları orada.
 
-Bu görev tamamen **yerelde, donanımsız** yapılır (`--demo` modu). Kartlara/araca bağlanmaya
-gerek yok. Amaç: web kontrol panelini **modern, tutarlı ve düzenli** biçimde baştan elden
-geçirmek.
+## Web paneli (mevcut durum)
 
-### ⚠️ ÖNCE BUNU YAP (zorunlu, kod değiştirmeden)
-1. Bu depoyu ve bu görevi **nasıl anladığını Türkçe özetle** ve kullanıcıya (takım arkadaşı) sun.
-2. Kısa bir **plan** ver: hangi sayfaları, hangi sırayla, hangi ortak stil/bileşenlerle
-   yenileyeceğini.
-3. **Açık onay bekle.** Kullanıcı "başla/onaylıyorum" demeden **hiçbir dosyayı değiştirme.**
+Web paneli **tek dosyaya konsolide edildi**: `jetson/cockpit.html`. Eski çok-sayfalı yapı
+(`dashboard.html`, `motortest.html`, `web/templates/control.html`) **kaldırıldı**; `web/` ve
+`panel/` dizinleri **boş**. İkinci (bağımsız) panel: `ui/` (FastAPI + three.js, :8080).
 
-### Kapsam — yenilenecek sayfalar (hepsi web paneli)
-| Sayfa | Dosya | URL |
+| Sayfa / rol | Dosya | URL |
 |---|---|---|
-| Panel (dashboard) | `jetson/dashboard.html` | `/` |
-| Kontrol | `web/templates/control.html` | `/control` |
-| Motor Test | `jetson/motortest.html` | `/test` |
-| Mini ROV | `jetson/minirov.html` | `/minirov` |
+| Kokpit (Operasyon + Kontrol + Motor Test sekmeleri) | `jetson/cockpit.html` | `/`, `/ops`, `/control`, `/test` (hepsi aynı dosya) |
+| Mini ROV kamera (WebRTC) | `jetson/minirov.html` | `/minirov` |
 
-Sunucu: `jetson/ros2_web_bridge.py` (**Flask** + rclpy + PIL, port 8000). Sayfalar aynı
-klasörden servis edilir (`control.html` şu an `web/templates/`'te — `/control`'ü demo'da
-görmek için `jetson/`'a kopyalaman gerekebilir).
+Sunucu: `jetson/ros2_web_bridge.py` (**Flask** + rclpy + PIL, port 8000).
 
-### Nasıl yerelde çalıştırıp önizlersin (donanımsız)
+### ⚠️ UI/panel işine başlamadan (zorunlu)
+1. Ne anladığını **Türkçe özetle** + kısa **plan** ver.
+2. **Açık onay bekle** — kullanıcı "başla/onaylıyorum" demeden dosya değiştirme.
+
+### Donanımsız önizleme
 ```bash
 pip install pillow          # demo sahte kamera görüntüsü için
 cd jetson
 python3 ros2_web_bridge.py --demo      # http://localhost:8000  (sahte sensör verisi)
 ```
-- Saf düzen/CSS için `.html` dosyalarını doğrudan tarayıcıda da açabilirsin.
-- Demo modda AUV WebSocket (`:8765`) YOK — Kontrol/Motor Test sayfalarındaki buton/sürgü
-  aksiyonları yanıt vermez ama **düzen, stil, akış** tam görünür (tasarım için yeterli).
+Demo modda AUV WebSocket (`:8765`) YOK — buton/sürgü yanıt vermez ama düzen/stil/akış tam görünür.
 
-### 🔒 BOZMA — arka uç sözleşmeleri (deploy edilince canlı backend ile uyum şart)
-Yalnız **sunum/tasarımı** değiştir; şu kontratları **AYNEN KORU** (mevcut JS'ten oku):
-- `/sensors` JSON anahtarları (dashboard bunları çeker).
+### 🔒 BOZMA — arka uç sözleşmeleri (canlı backend ile uyum şart)
+Yalnız **sunum/tasarımı** değiştir; şunları **AYNEN KORU** (mevcut JS'ten oku):
+- `/sensors` JSON anahtarları (panel bunları çeker).
 - WebSocket `:8765` komut adları: `motor_test`, `motor_test_stop`, `direct_output`,
-  `direct_output_stop`, ayrıca control.html'deki arm/disarm/mode/goto/mission komutları.
-- Endpoint yolları: `/`, `/control`, `/test`, `/minirov`, `/sensors`, `/minirov/motor`.
+  `direct_output_stop`, `start_mission`, `arm`/`disarm`/`set_mode`/`goto`/`list_missions`.
+- Endpoint yolları: `/`, `/ops`, `/control`, `/test`, `/minirov`, `/sensors`,
+  `/pointcloud`, `/video/<ad>`, `/minirov/motor`, `/minirov/direct`.
 - Motor diyagramı yerleşimi (`MOTORS` dizisi) ve PWM anlamı (**1100 geri · 1500 dur ·
   1900 ileri**) değişmez.
-
-### Hedefler (öneri)
-- Tutarlı tema/tipografi/renk; ortak header+nav; tekrar eden CSS'i tek yerde topla.
-- Duyarlı (responsive) + gerektiğinde **scrollsuz viewport** düzeni (`motortest.html`'de
-  yapıldı: `body{height:100vh;display:flex;flex-direction:column;overflow:hidden}` +
-  `main` grid + kart-içi `overflow:auto`). Aynı deseni diğer sayfalara uygula.
-- Güvenlik uyarıları (motorlar fiziksel döner) korunur/iyileştirilir.
 
 ---
 
 ## Mimari (özet)
-- **Jetson** (ArduSub'a USB ile bağlı CUAV V6X): ROS 2 Humble düğümleri + `mavlink-router`
-  (seri portu QGC ve köprü arasında paylaştırır).
-- **`ros2_web_bridge.py`** (:8000): ROS2 topic'lerini + kameraları web'e sunar; HTML sayfaları
-  servis eder.
+- **Jetson** (ArduSub'a bağlı CUAV V6X — ethernet `.20:14550`, USB yedek): ROS 2 Humble
+  düğümleri + `mavlink-router` (FC portunu QGC ve köprü arasında paylaştırır).
+- **`ros2_web_bridge.py`** (:8000): ROS2 topic'lerini + kameraları web'e sunar; kokpit servis eder.
 - **`auv_mav_bridge`** (`ros2_ws/src/...`): pymavlink ↔ ROS2 köprüsü (MAVROS yok). Motor test,
   doğrudan çıkış, sensör telemetri.
-- **`auv_mission`**: görev durum makinesi + panel WebSocket sunucusu (`:8765`).
-- Diğer: `auv_vertical_state`, `auv_dead_reckoning`, `auv_lane_follow`, `auv_video`, `auv_bringup`.
+- **`auv_mission`**: görev durum makinesi + panel WebSocket sunucusu (`:8765`). Şerit takibi
+  ve video görevi **burada** (primitive / mission YAML) — ayrı paket değil.
+- Diğer: `auv_vertical_state`, `auv_dead_reckoning`, `auv_bringup` (ZED), `auv_msgs`.
 
 ## Dizinler
 | Dizin | İçerik |
 |---|---|
-| `jetson/` | Web paneli sayfaları + `ros2_web_bridge.py` (canlı arayüz, :8000) |
-| `web/` | Flask tabanlı alternatif panel (`app.py`, `templates/`) + `config.py` |
+| `jetson/` | Web köprüsü `ros2_web_bridge.py` (:8000) + `cockpit.html` + `minirov.html` + `mock_host.py` |
+| `ui/` | Ayrı FastAPI + three.js panel (:8080), `auv-ui.service` |
 | `ros2_ws/src/` | ROS 2 paketleri (Jetson'da koşar) |
-| `panel/` | PySide6 masaüstü panel + bağımsız `motor_test.py` |
-| `ardusub_params/`, `config/`, `scripts/`, `docs/` | Parametreler, ağ/router, kurulum, doküman |
+| `scripts/`, `saha/` | Başlatma/kurulum/saha scriptleri + kontrol PC'sinden tek komut `saha` |
+| `web/`, `panel/` | **Boş** (tarihsel; panel `jetson/cockpit.html`'e taşındı) |
+| `ardusub_params/`, `config/`, `docker/`, `maps/`, `logs/`, `docs/` | Parametreler, ağ/router/görev yapıl., ZED konteyner, harita/log çıktıları, doküman |
 
 ## Kurallar / konvansiyonlar
 - Kod yorumları ve UI metinleri **Türkçe**.

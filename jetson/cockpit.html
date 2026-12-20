@@ -798,12 +798,18 @@ const opMode = {
 };
 
 // ---------- Motor Test ----------
-// Renk = itici ekseni: yatay/manevra iticileri (h, M1-4) camgöbeği; dikey/derinlik (v, M5-8) kehribar.
-// (Motor NUMARASI, konum, açı ve PWM anlamı DEĞİŞMEDİ — yalnız görsel renk gruplandı.)
-const MOTORS=[{n:1,x:182,y:58,t:'h',c:'#22d3ee',a:-40},{n:2,x:78,y:58,t:'h',c:'#22d3ee',a:40},
-  {n:3,x:164,y:236,t:'h',c:'#22d3ee',a:40},{n:4,x:96,y:236,t:'h',c:'#22d3ee',a:-40},
-  {n:5,x:206,y:116,t:'v',c:'#f5a524'},{n:6,x:54,y:116,t:'v',c:'#f5a524'},
-  {n:7,x:194,y:182,t:'v',c:'#f5a524'},{n:8,x:66,y:182,t:'v',c:'#f5a524'}];
+// Renk = iticinin FİZİKSEL ekseni: yatay/manevra camgöbeği, dikey/derinlik kehribar.
+// NUMARALANDIRMA GÜNCELLENDİ 2026-08-02 (kullanıcı isteği): konum, açı, renk ve PWM
+// anlamı (1100 geri · 1500 dur · 1900 ileri) AYNEN korundu — yalnız `n` değişti.
+//   eski→yeni:  1→1 · 2→7 · 3→2 · 4→8 · 5→3 · 6→6 · 7→4 · 8→5
+// Numara artık renk grubuyla örtüşmüyor (yatayda 1/7/2/8, dikeyde 3/6/4/5) çünkü ESC
+// sırası ArduSub'ın Vectored_6DOF beklentisiyle karışık.
+// UYARI: bu YALNIZ panel/motor-test numaralandırmasıdır. FC'ye (SERVOn_FUNCTION)
+// dokunulmadı → araç suda hâlâ ArduSub'ın kendi Motor1-8 eşlemesine göre hareket eder.
+const MOTORS=[{n:1,x:182,y:58,t:'h',c:'#22d3ee',a:-40},{n:7,x:78,y:58,t:'h',c:'#22d3ee',a:40},
+  {n:2,x:164,y:236,t:'h',c:'#22d3ee',a:40},{n:8,x:96,y:236,t:'h',c:'#22d3ee',a:-40},
+  {n:3,x:206,y:116,t:'v',c:'#f5a524'},{n:6,x:54,y:116,t:'v',c:'#f5a524'},
+  {n:4,x:194,y:182,t:'v',c:'#f5a524'},{n:5,x:66,y:182,t:'v',c:'#f5a524'}];
 let seqTimer=null, mtCoolUntil=0, doRunning=false, doRefresh=null, nvHold=null;
 let mrovUnlocked=false;   // Mini ROV motor GÜVENLİK KİLİDİ (varsayılan KİLİTLİ — su dışı yanar)
 const MT_COOLDOWN=11;
